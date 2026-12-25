@@ -320,6 +320,9 @@ img[src$="f-hero-tree.webp"]{object-position:46% 50%}.gal1{border-bottom:var(--b
 .steps:not(.two)>:first-child{padding-left:0}.steps:not(.two)>:last-child{padding-right:0}}
 @media(min-width:1500px){.ug2{border-bottom:var(--bw) solid var(--navy)}.ug2>:last-child{border-right:0!important}}
 .wide p,.cvl li,.steps p{text-wrap:pretty}
+@media(min-width:1500px){.hl{--p4:clamp(20px,2.4vw,48px);--g4:clamp(12px,1.4vw,28px);--W:max(calc(2*min(calc((100vw - 2*var(--g) - var(--g4))/2),calc((max(100vh - 58px,480px) - 2*var(--p4) - var(--g4))*.8889)) + var(--g4)),1200px);padding-right:max(var(--g),calc(50vw - 9px - var(--W)*.50625))!important}}
+@media(min-width:861px){.hl .hlead{font-size:clamp(14px,1.14vw,25px)!important;line-height:1.45!important}}
+@media(min-width:861px){.hl{align-items:first baseline}}
 
 /* vertical screens: rounded, on a grey field, no dividers */
 .tri{--tp:clamp(20px,3vw,64px);background:#E5E5E5;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2.4vw,52px);padding:var(--tp) var(--g)}
