@@ -4,7 +4,9 @@
 <meta name="description" content="Portfolio of Anastasia Razmanova, UX/UI designer and art director: interfaces, branding, posters, catalogs and 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>if(window.TelegramWebviewProxy&&window.webkit)document.documentElement.classList.add('tg')</script>
+<script>/* Telegram on iPhone, see .tg in the styles: the page itself stays 120px down, only the inner window scrolls */
+if(window.TelegramWebviewProxy&&window.webkit){document.documentElement.classList.add('tg');(function(){function hold(){if(Math.abs(window.scrollY-120)>1)window.scrollTo({top:120,left:0,behavior:'instant'})}
+if('scrollRestoration' in history)history.scrollRestoration='manual';['scroll','resize','load','hashchange','pageshow'].forEach(function(e){window.addEventListener(e,hold)});document.addEventListener('DOMContentLoaded',hold)})()}</script>
 <style>
 :root{--u:clamp(1.13px,calc(.3px + .066vw),1.7px);--navy:#26337A;--ink:#12163A;--paper:#fff;--soft:#7C84B8;--lilac:#CFD8FB;--bw:2px;
 --display:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--g:clamp(20px,4vw,64px);color-scheme:light}
@@ -421,9 +423,11 @@ br.mb{display:none}@media(max-width:860px){#v-home .facts>div:nth-child(3) br.lb
 /* phones: two equal columns of project cards ("Photogrammetry" used to stretch its column), tags always under the title */
 @media(max-width:860px){.tiles.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tiles.n4 .tile .lbl{padding-right:10px;font-size:min(calc(17*var(--u)),4.9vw)}.tiles.n4 .tile .lbl>span{flex-basis:100%;text-align:left}}
-/* Telegram on iPhone draws the page above its own viewport too, and nothing sticky can cover that strip:
-   there the header scrolls away with the page */
-.tg body>nav,.tg .casenav,.tg .zn{position:static}
+/* Telegram on iPhone draws the page above and below its own window too, and sticky elements cannot cover those strips.
+   So there the body becomes a window with its own scroll and the header fixed in it, and the strip above is an empty white 120px of the page */
+.tg{height:calc(100% + 120px);overflow:auto;scroll-behavior:auto}
+.tg body{position:absolute;top:120px;left:0;width:100%;height:calc(100% + 100px);overflow:hidden auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.tg body::after{content:"";display:block;height:100px}
 .tg:has(#lb.on) body{background:#12163A}.tg:has(#lb.on) body>:not(#lb){visibility:hidden}
 </style></head><body>
 <nav><div class="in"><b><a href="#">Anastasia Razmanova</a></b><ul><li><a href="#work">Work</a></li><li><a href="#cv">CV</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
@@ -450,7 +454,7 @@ function route(){var h=(location.hash||'').slice(1),sc=null;
  document.title=h==='home'?base:(el.getAttribute('data-title')||h)+' · '+base;
  if(sc==='work'){var w=document.getElementById('work');if(w)w.scrollIntoView();}
  else if(sc==='contact'){document.getElementById('contact').scrollIntoView();}
- else window.scrollTo(0,0);}
+ else (document.documentElement.classList.contains('tg')?document.body:window).scrollTo(0,0);}
 window.addEventListener('hashchange',route);route();
 var cn=document.querySelector('.casenav');
 if(cn){var ls=[].slice.call(cn.querySelectorAll('a')),tg=ls.map(function(a){return document.getElementById(a.getAttribute('data-t'));});
